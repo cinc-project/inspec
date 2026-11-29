@@ -11,6 +11,10 @@ server-testing:
   stage: test
   variables:
     CINC_REF: $CI_COMMIT_REF_NAME
+    # Tells the harness this is an MR build so it runs only the MR platforms.
+    MR_PIPELINE: "true"
   trigger:
     project: cinc-project/distribution/auditor
+    # Run the Auditor 5 harness, not its default branch.
+    branch: cinc-auditor-5
     strategy: depend
